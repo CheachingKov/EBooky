@@ -4,6 +4,7 @@ enum BookGenre {
   comedy,
   darkFantasy,
   drama,
+  family,
   fantasy,
   historical,
   horror,
