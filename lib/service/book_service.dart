@@ -50,7 +50,9 @@ class BookService {
     for (var book in _books) {
       var titleMatches = book.title.toLowerCase().contains(trimmedQuery);
       var authorMatches = book.author.toLowerCase().contains(trimmedQuery);
-      var genreMatches = book.genre.name.toLowerCase().contains(trimmedQuery);
+      var genreMatches = book.genres.any(
+        (genre) => genre.name.toLowerCase().contains(trimmedQuery),
+      );
 
       if (titleMatches || authorMatches || genreMatches) {
         results.add(book);
@@ -63,7 +65,7 @@ class BookService {
   List<Book> getBooksByGenre(BookGenre genre) {
     List<Book> results = [];
     for (var book in _books) {
-      if (book.genre == genre) {
+      if (book.genres.contains(genre)) {
         results.add(book);
       }
     }

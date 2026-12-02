@@ -5,23 +5,28 @@ class Book {
   final String bookId;
   final String title;
   final String author;
-  final BookGenre genre;
+  final List<BookGenre> _genres;
   final String description;
   final String coverImg;
   final DateTime publishDate;
+  final int pageCount;
   final List<BookPage> _pages;
 
   Book({
     required this.bookId,
     required this.title,
     required this.author,
-    required this.genre,
+    required List<BookGenre> genres,
     required this.description,
     required this.coverImg,
     required this.publishDate,
+    int? pageCount,
     List<BookPage> pages = const [],
-  }) : _pages = List.unmodifiable(pages);
+  })  : _genres = List.unmodifiable(genres),
+        _pages = List.unmodifiable(pages),
+        pageCount = pageCount ?? pages.length;
 
+  List<BookGenre> get genres => _genres;
   List<BookPage> get pages => _pages;
 
   int get totalPages => _pages.length;
