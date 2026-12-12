@@ -135,7 +135,7 @@ class ReadingListService {
       return false;
     }
 
-    list.addBook(book);
+    list.addBook(bookId);
     return true;
   }
 
@@ -155,14 +155,18 @@ class ReadingListService {
   ]) {
     var list = _requireReadingList(listId);
 
-    List<Book> books = List.of(list.books);
+    List<Book> books = [];
+    for (var bookId in list.bookIds) {
+      var book = _bookService.getBookById(bookId);
+      if (book != null) {
+        books.add(book);
+      }
+    }
 
     if (sortOrder == ReadingListSortOrder.alphabetical) {
       books.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
     } else if (sortOrder == ReadingListSortOrder.newest) {
       books = books.reversed.toList();
-    } else if (sortOrder == ReadingListSortOrder.oldest) {
-      books = List.of(books);
     }
 
     return List.unmodifiable(books);

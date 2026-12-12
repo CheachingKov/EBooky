@@ -1,22 +1,24 @@
 import '../model/book.dart';
 import '../model/reading_history.dart';
-import '../model/reading_progress.dart';
 import 'book_service.dart';
 
 class ReadingService {
   final BookService bookService;
-  final Map<String, ReadingProgress> _progressByBookId = {};
-  final List<ReadingHistory> _readingHistory = [];
+  final Map<String, ReadingHistory> _recordsByBookId = {};
   int _nextHistoryId = 1;
   DateTime? _lastActivityAt;
 
   ReadingService({required this.bookService});
 
-  ReadingProgress? getReadingProgress(String bookId) {
-    return _progressByBookId[bookId];
+  ReadingHistory? getReadingProgress(String bookId) {
+    var record = _recordsByBookId[bookId];
+    if (record == null || !record.hasProgress) {
+      return null;
+    }
+    return record;
   }
 
-  ReadingProgress updateProgress(String bookId, int page) {
+  ReadingHistory updateProgress(String bookId, int page) {
     var book = _requireBook(bookId);
     if (!book.hasContent) {
       throw StateError('Book "$bookId" has no reading content');
@@ -26,28 +28,33 @@ class ReadingService {
     }
 
     var now = _nextActivityTime();
-    var progress = _progressByBookId[bookId];
+    var record = _recordsByBookId[bookId];
 
-    if (progress == null) {
-      progress = ReadingProgress(
-        bookId: bookId,
+    if (record == null) {
+      record = ReadingHistory(
+        id: 'reading-history-${_nextHistoryId++}',
+        book: book,
         currentPage: page,
-        totalPages: book.totalPages,
         lastReadAt: now,
+        hasProgress: true,
+        isInHistory: false,
       );
-      _progressByBookId[bookId] = progress;
+      _recordsByBookId[bookId] = record;
     } else {
-      progress.currentPage = page;
-      progress.lastReadAt = now;
+      record.currentPage = page;
+      record.lastReadAt = now;
+      record.hasProgress = true;
     }
 
-    return progress;
+    return record;
   }
 
   List<ReadingHistory> getReadingHistory() {
     List<ReadingHistory> history = [];
-    for (var item in _readingHistory) {
-      history.add(item);
+    for (var record in _recordsByBookId.values) {
+      if (record.isInHistory) {
+        history.add(record);
+      }
     }
     history.sort((a, b) => b.lastReadAt.compareTo(a.lastReadAt));
     return List.unmodifiable(history);
@@ -56,52 +63,57 @@ class ReadingService {
   ReadingHistory recordBookOpened(String bookId) {
     var book = _requireBook(bookId);
     var now = _nextActivityTime();
-    var progress = _progressByBookId[bookId];
+    var record = _recordsByBookId[bookId];
 
-    int lastPage = 1;
-    if (progress != null) {
-      progress.lastReadAt = now;
-      lastPage = progress.currentPage;
+    if (record == null) {
+      record = ReadingHistory(
+        id: 'reading-history-${_nextHistoryId++}',
+        book: book,
+        currentPage: 1,
+        lastReadAt: now,
+        hasProgress: false,
+        isInHistory: true,
+      );
+      _recordsByBookId[bookId] = record;
+    } else {
+      record.lastReadAt = now;
+      record.isInHistory = true;
     }
 
-    var history = ReadingHistory(
-      id: 'reading-history-${_nextHistoryId++}',
-      book: book,
-      lastPageRead: lastPage,
-      lastReadAt: now,
-    );
-    _readingHistory.add(history);
-    return history;
+    return record;
   }
 
   void clearReadingHistory() {
-    _readingHistory.clear();
+    _recordsByBookId.removeWhere((_, record) {
+      record.isInHistory = false;
+      return !record.hasProgress;
+    });
   }
 
   List<Book> getContinueReadingBooks() {
-    List<ReadingProgress> inProgress = [];
-    for (var progress in _progressByBookId.values) {
-      if (!progress.isCompleted) {
-        inProgress.add(progress);
+    List<ReadingHistory> inProgress = [];
+    for (var record in _recordsByBookId.values) {
+      if (record.hasProgress && !record.isCompleted) {
+        inProgress.add(record);
       }
     }
 
     inProgress.sort((a, b) => b.lastReadAt.compareTo(a.lastReadAt));
 
     List<Book> books = [];
-    for (var progress in inProgress) {
-      books.add(_requireBook(progress.bookId));
+    for (var record in inProgress) {
+      books.add(record.book);
     }
     return List.unmodifiable(books);
   }
 
   double calculateProgress(String bookId) {
     _requireBook(bookId);
-    var progress = _progressByBookId[bookId];
-    if (progress == null) {
+    var record = getReadingProgress(bookId);
+    if (record == null) {
       return 0.0;
     }
-    return progress.percentage;
+    return record.percentage;
   }
 
   Book _requireBook(String bookId) {

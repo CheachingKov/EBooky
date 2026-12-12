@@ -52,13 +52,17 @@ void main() {
   });
 
   group('reading history', () {
-    test('records each book opening and returns recent records first', () {
+    test('records book openings and returns recent records first', () {
       final first = readingService.recordBookOpened('b1');
-      final second = readingService.recordBookOpened('b1');
+      final second = readingService.recordBookOpened('b2');
 
       expect(readingService.getReadingHistory(), hasLength(2));
-      expect(readingService.getReadingHistory().first.id, second.id);
-      expect(second.id, isNot(first.id));
+      expect(readingService.getReadingHistory().first.bookId, second.bookId);
+
+      final reopened = readingService.recordBookOpened('b1');
+      expect(readingService.getReadingHistory(), hasLength(2));
+      expect(readingService.getReadingHistory().first.bookId, 'b1');
+      expect(identical(first, reopened), isTrue);
     });
 
     test('records the current page when a book has progress', () {

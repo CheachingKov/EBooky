@@ -27,7 +27,7 @@ void main() {
         expect(list.id, equals('rl-1'));
         expect(list.name, equals('Personal Favorites'));
         expect(list.description, equals('Novels I love to re-read.'));
-        expect(list.books, isEmpty);
+        expect(list.bookIds, isEmpty);
         expect(list.bookCount, equals(0));
         expect(list.isEmpty, isTrue);
       });
