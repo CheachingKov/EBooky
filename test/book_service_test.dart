@@ -33,10 +33,17 @@ void main() {
         final book = bookService.getBookById('b1');
 
         expect(book, isNotNull);
-        expect(book!.title, 'Shadows in the Mist');
-        expect(book.author, 'Arthur Pendelton');
-        expect(book.genres, contains(BookGenre.mystery));
-        expect(book.publishDate, equals(DateTime(2023, 5, 14)));
+        expect(book!.title, 'The Mayor of Casterbridge');
+        expect(book.author, 'Thomas Hardy');
+        expect(
+          book.genres,
+          containsAll([
+            BookGenre.drama,
+            BookGenre.historical,
+            BookGenre.psychological,
+          ]),
+        );
+        expect(book.publishDate, equals(DateTime(1886)));
         expect(book.description, isNotEmpty);
       });
 
@@ -54,15 +61,15 @@ void main() {
     // View Book Details by Title (getBookByTitle)
     group('getBookByTitle', () {
       test('returns book details when title matches', () {
-        final book = bookService.getBookByTitle('Shadows in the Mist');
+        final book = bookService.getBookByTitle('The Mayor of Casterbridge');
 
         expect(book, isNotNull);
         expect(book!.bookId, 'b1');
-        expect(book.author, 'Arthur Pendelton');
+        expect(book.author, 'Thomas Hardy');
       });
 
       test('matching is case-insensitive and trims whitespace', () {
-        final book = bookService.getBookByTitle('  shadows in the mist  ');
+        final book = bookService.getBookByTitle('  the mayor of casterbridge  ');
 
         expect(book, isNotNull);
         expect(book!.bookId, 'b1');
@@ -82,21 +89,21 @@ void main() {
     // Search Books
     group('searchBooks', () {
       test('searches books by title (case-insensitive substring)', () {
-        final results = bookService.searchBooks('shadows');
+        final results = bookService.searchBooks('deerslayer');
         expect(results, hasLength(1));
-        expect(results.first.bookId, 'b1');
+        expect(results.first.bookId, 'b9');
       });
 
       test('searches books by author (case-insensitive substring)', () {
-        final results = bookService.searchBooks('vance');
+        final results = bookService.searchBooks('ballantyne');
         expect(results, hasLength(1));
-        expect(results.first.bookId, 'b2');
+        expect(results.first.bookId, 'b11');
       });
 
       test('searches books by genre name', () {
-        final results = bookService.searchBooks('romance');
+        final results = bookService.searchBooks('horror');
         expect(results, hasLength(1));
-        expect(results.first.bookId, 'b4');
+        expect(results.first.bookId, 'b36');
       });
 
       test('returns empty list when no book matches query (book not found)', () {
@@ -114,19 +121,27 @@ void main() {
     group('getBooksByGenre', () {
       test('filters books matching the genre', () {
         final mysteryBooks = bookService.getBooksByGenre(BookGenre.mystery);
-        expect(mysteryBooks, hasLength(1));
-        expect(mysteryBooks.first.bookId, 'b1');
+        expect(mysteryBooks, isNotEmpty);
+        expect(
+          mysteryBooks.every((book) => book.genres.contains(BookGenre.mystery)),
+          isTrue,
+        );
+        expect(mysteryBooks.any((book) => book.bookId == 'b38'), isTrue);
       });
 
       test('filters another genre correctly', () {
         final fantasyBooks = bookService.getBooksByGenre(BookGenre.fantasy);
-        expect(fantasyBooks, hasLength(1));
-        expect(fantasyBooks.first.bookId, 'b2');
+        expect(fantasyBooks, isNotEmpty);
+        expect(
+          fantasyBooks.every((book) => book.genres.contains(BookGenre.fantasy)),
+          isTrue,
+        );
+        expect(fantasyBooks.any((book) => book.bookId == 'b15'), isTrue);
       });
 
       test('returns empty list if genre has no books', () {
-        final horrorBooks = bookService.getBooksByGenre(BookGenre.horror);
-        expect(horrorBooks, isEmpty);
+        final schoolBooks = bookService.getBooksByGenre(BookGenre.school);
+        expect(schoolBooks, isEmpty);
       });
 
       test('returns an unmodifiable list', () {

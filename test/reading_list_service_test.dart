@@ -301,10 +301,10 @@ void main() {
 
         final books = readingListService.getListBooks(list.id);
 
-        expect(books[0].title, equals('Beneath the Autumn Sky')); // b4
-        expect(books[1].title, equals('Echoes of the Starlight'));  // b3
-        expect(books[2].title, equals('Shadows in the Mist'));     // b1
-        expect(books[3].title, equals('The Whispering Forest'));   // b2
+        expect(books[0].title, equals('The Last of the Mohicans')); // b4
+        expect(books[1].title, equals('The Mayor of Casterbridge')); // b1
+        expect(books[2].title, equals('The Mill on the Floss'));     // b3
+        expect(books[3].title, equals('The Return of the Native'));  // b2
       });
 
       test('sorts by newest added first (reverse insertion order)', () {

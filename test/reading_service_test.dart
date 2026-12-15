@@ -1,15 +1,39 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ebooky/data/book_data.dart';
+import 'package:ebooky/model/book.dart';
+import 'package:ebooky/model/book_page.dart';
 import 'package:ebooky/service/book_service.dart';
 import 'package:ebooky/service/reading_service.dart';
+
+Book _withSamplePages(Book book) {
+  return Book(
+    bookId: book.bookId,
+    title: book.title,
+    author: book.author,
+    genres: book.genres,
+    description: book.description,
+    coverImg: book.coverImg,
+    publishDate: book.publishDate,
+    pageCount: book.pageCount,
+    pages: const [
+      BookPage(pageNum: 1, content: 'Page 1 sample content'),
+      BookPage(pageNum: 2, content: 'Page 2 sample content'),
+    ],
+  );
+}
 
 void main() {
   late ReadingService readingService;
 
   setUp(() {
+    final booksWithPages = [
+      _withSamplePages(sampleBooks[0]),
+      _withSamplePages(sampleBooks[1]),
+      ...sampleBooks.skip(2),
+    ];
     readingService = ReadingService(
-      bookService: BookService(books: sampleBooks),
+      bookService: BookService(books: booksWithPages),
     );
   });
 
