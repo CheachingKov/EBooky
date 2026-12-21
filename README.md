@@ -14,14 +14,12 @@ eBooky makes reading organized and accessible by bringing your novel collection,
 
 - **Novel Discovery** — Explore a catalog of novels across 16 distinct genres (Fantasy, Sci-Fi, Mystery, Romance, Dark Fantasy, Supernatural, and more).
 - **Search & Filter** — Quickly find novels by title, author, or genre, and filter by type-safe `BookGenre`.
-- **Novel Details & Reader** — View novel details, summaries, author info, cover art, and read chapter pages offline.
+- **Novel Details** — View novel details, summaries, author info, genres, page count, and cover art offline.
 - **Personal Library** — Save novels to your library and organize them by status (`Plan to Read`, `Reading`, `Completed`, `Dropped`).
-- **Favorites** — Star favorite novels for instant access.
 - **Reading Lists & Collections** — Create, rename, and manage custom collections with flexible sorting (Alphabetical A–Z by default, Newest added, or Oldest added).
-- **Reading Progress & Continue Reading** — Automatically track current page numbers and completion percentages, with instant "Continue Reading" resumption.
 - **Reading History** — Keep a timestamped record of recently opened novels, with the ability to clear history at any time.
 - **Theme Preferences** — Personalize your experience with Light, Dark, or System mode.
-- **100% Offline** — All books, reading content, and library states are stored locally on your device with zero internet required.
+- **100% Offline** — All books, reading history, and library states are stored locally on your device with zero internet required.
 
 ## Target Users
 

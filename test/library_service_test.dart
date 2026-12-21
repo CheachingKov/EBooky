@@ -111,59 +111,6 @@ void main() {
       });
     });
 
-    // Toggle Favorite
-    group('toggleFavorite', () {
-      test('changes favorite from false to true', () {
-        final item = libraryService.addToLibrary(bookId);
-
-        final result = libraryService.toggleFavorite(bookId);
-
-        expect(result, isTrue);
-        expect(item.isFavorite, isTrue);
-      });
-
-      test('changes favorite from true to false', () {
-        final item = libraryService.addToLibrary(bookId);
-
-        libraryService.toggleFavorite(bookId);
-        final result = libraryService.toggleFavorite(bookId);
-
-        expect(result, isFalse);
-        expect(item.isFavorite, isFalse);
-      });
-
-      test('throws StateError if book is not in library', () {
-        expect(() => libraryService.toggleFavorite(bookId), throwsStateError);
-      });
-    });
-
-    // Get Favorite Books (F10)
-    group('getFavoriteBooks', () {
-      test('returns empty list when no books are favorited', () {
-        libraryService.addBook(bookId);
-        expect(libraryService.getFavoriteBooks(), isEmpty);
-      });
-
-      test('returns only favorited books', () {
-        libraryService.addBook('b1');
-        libraryService.addBook('b2');
-
-        libraryService.toggleFavorite('b1');
-
-        final favorites = libraryService.getFavoriteBooks();
-        expect(favorites, hasLength(1));
-        expect(favorites.first.bookId, 'b1');
-      });
-
-      test('returns unmodifiable list', () {
-        expect(
-          () => libraryService.getFavoriteBooks().clear(),
-          throwsUnsupportedError,
-        );
-      });
-    });
-
-
     // Filter My Library (F11)
     group('filterByStatus', () {
       test('returns only books with matching status', () {
