@@ -15,7 +15,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/mayor_of_casterbridge.png',
     publishDate: DateTime(1886),
     pageCount: 400,
-    pages: const [],
   ),
   Book(
     bookId: 'b2',
@@ -29,7 +28,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/return_of_the_native.png',
     publishDate: DateTime(1878),
     pageCount: 450,
-    pages: const [],
   ),
   Book(
     bookId: 'b3',
@@ -43,7 +41,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/mill_on_the_floss.png',
     publishDate: DateTime(1860),
     pageCount: 600,
-    pages: const [],
   ),
   Book(
     bookId: 'b4',
@@ -58,7 +55,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/last_of_the_mohicans.png',
     publishDate: DateTime(1826),
     pageCount: 400,
-    pages: const [],
   ),
   Book(
     bookId: 'b5',
@@ -74,7 +70,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/mayor_of_casterbridge.png',
     publishDate: DateTime(1886, 9, 2),
     pageCount: 417,
-    pages: const [],
   ),
   Book(
     bookId: 'b6',
@@ -90,7 +85,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/return_of_the_native.png',
     publishDate: DateTime(1878, 11, 15),
     pageCount: 463,
-    pages: const [],
   ),
   Book(
     bookId: 'b7',
@@ -106,7 +100,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/mill_on_the_floss.png',
     publishDate: DateTime(1860, 4, 12),
     pageCount: 583,
-    pages: const [],
   ),
   Book(
     bookId: 'b8',
@@ -122,7 +115,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/last_of_the_mohicans.png',
     publishDate: DateTime(1826, 2, 18),
     pageCount: 426,
-    pages: const [],
   ),
   Book(
     bookId: 'b9',
@@ -138,7 +130,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/deerslayer.png',
     publishDate: DateTime(1841, 8, 21),
     pageCount: 447,
-    pages: const [],
   ),
   Book(
     bookId: 'b10',
@@ -154,7 +145,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/swiss_family_robinson.png',
     publishDate: DateTime(1812, 10, 7),
     pageCount: 387,
-    pages: const [],
   ),
   Book(
     bookId: 'b11',
@@ -170,7 +160,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/coral_island.png',
     publishDate: DateTime(1857, 6, 14),
     pageCount: 341,
-    pages: const [],
   ),
   Book(
     bookId: 'b12',
@@ -186,7 +175,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/black_arrow.png',
     publishDate: DateTime(1888, 10, 6),
     pageCount: 267,
-    pages: const [],
   ),
   Book(
     bookId: 'b13',
@@ -202,7 +190,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/master_of_ballantrae.png',
     publishDate: DateTime(1889, 9, 23),
     pageCount: 319,
-    pages: const [],
   ),
   Book(
     bookId: 'b14',
@@ -217,7 +204,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/wreck_of_the_titan.png',
     publishDate: DateTime(1898, 11, 11),
     pageCount: 157,
-    pages: const [],
   ),
   Book(
     bookId: 'b15',
@@ -232,7 +218,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/coming_race.png',
     publishDate: DateTime(1871, 5, 19),
     pageCount: 263,
-    pages: const [],
   ),
   Book(
     bookId: 'b16',
@@ -248,7 +233,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/lost_continent.png',
     publishDate: DateTime(1899, 7, 8),
     pageCount: 318,
-    pages: const [],
   ),
   Book(
     bookId: 'b17',
@@ -264,7 +248,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/gods_of_mars.png',
     publishDate: DateTime(1913, 9, 20),
     pageCount: 326,
-    pages: const [],
   ),
   Book(
     bookId: 'b18',
@@ -281,7 +264,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/princess_of_mars.png',
     publishDate: DateTime(1912, 2, 4),
     pageCount: 273,
-    pages: const [],
   ),
   Book(
     bookId: 'b19',
@@ -296,7 +278,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/poison_belt.png',
     publishDate: DateTime(1913, 10, 24),
     pageCount: 163,
-    pages: const [],
   ),
   Book(
     bookId: 'b20',
@@ -311,7 +292,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/food_of_the_gods.png',
     publishDate: DateTime(1904, 1, 16),
     pageCount: 367,
-    pages: const [],
   ),
   Book(
     bookId: 'b21',
@@ -326,7 +306,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/first_men_in_the_moon.png',
     publishDate: DateTime(1901, 11, 13),
     pageCount: 284,
-    pages: const [],
   ),
   Book(
     bookId: 'b22',
@@ -341,7 +320,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/sleeper_awakes.png',
     publishDate: DateTime(1910, 1, 1),
     pageCount: 346,
-    pages: const [],
   ),
   Book(
     bookId: 'b23',
@@ -356,7 +334,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/scarlet_plague.png',
     publishDate: DateTime(1912, 5, 15),
     pageCount: 117,
-    pages: const [],
   ),
   Book(
     bookId: 'b24',
@@ -371,7 +348,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/sea_wolf.png',
     publishDate: DateTime(1904, 10, 20),
     pageCount: 372,
-    pages: const [],
   ),
   Book(
     bookId: 'b25',
@@ -386,7 +362,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/martin_eden.png',
     publishDate: DateTime(1909, 9, 5),
     pageCount: 418,
-    pages: const [],
   ),
   Book(
     bookId: 'b26',
@@ -401,7 +376,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/burning_daylight.png',
     publishDate: DateTime(1910, 2, 12),
     pageCount: 337,
-    pages: const [],
   ),
   Book(
     bookId: 'b27',
@@ -417,7 +391,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/sea_hawk.png',
     publishDate: DateTime(1915, 11, 8),
     pageCount: 417,
-    pages: const [],
   ),
   Book(
     bookId: 'b28',
@@ -433,7 +406,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/scaramouche.png',
     publishDate: DateTime(1921, 9, 1),
     pageCount: 386,
-    pages: const [],
   ),
   Book(
     bookId: 'b29',
@@ -449,7 +421,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/black_tulip.png',
     publishDate: DateTime(1850, 4, 21),
     pageCount: 327,
-    pages: const [],
   ),
   Book(
     bookId: 'b30',
@@ -465,7 +436,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/corsican_brothers.png',
     publishDate: DateTime(1844, 8, 17),
     pageCount: 173,
-    pages: const [],
   ),
   Book(
     bookId: 'b31',
@@ -480,7 +450,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/betrothed.png',
     publishDate: DateTime(1827, 6, 3),
     pageCount: 683,
-    pages: const [],
   ),
   Book(
     bookId: 'b32',
@@ -495,7 +464,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/sorrows_of_young_werther.png',
     publishDate: DateTime(1774, 9, 10),
     pageCount: 167,
-    pages: const [],
   ),
   Book(
     bookId: 'b33',
@@ -511,7 +479,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/cloister_and_the_hearth.png',
     publishDate: DateTime(1861, 10, 18),
     pageCount: 617,
-    pages: const [],
   ),
   Book(
     bookId: 'b34',
@@ -526,7 +493,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/gadfly.png',
     publishDate: DateTime(1897, 6, 22),
     pageCount: 367,
-    pages: const [],
   ),
   Book(
     bookId: 'b35',
@@ -542,7 +508,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/house_of_the_seven_gables.png',
     publishDate: DateTime(1851, 4, 9),
     pageCount: 367,
-    pages: const [],
   ),
   Book(
     bookId: 'b36',
@@ -558,7 +523,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/the_monk.png',
     publishDate: DateTime(1796, 3, 12),
     pageCount: 417,
-    pages: const [],
   ),
   Book(
     bookId: 'b37',
@@ -573,7 +537,6 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/red_house_mystery.png',
     publishDate: DateTime(1922, 2, 7),
     pageCount: 267,
-    pages: const [],
   ),
   Book(
     bookId: 'b38',
@@ -588,6 +551,5 @@ final List<Book> sampleBooks = [
     coverImg: 'lib/assets/novel_banner/mystery_of_the_yellow_room.png',
     publishDate: DateTime(1907, 9, 1),
     pageCount: 317,
-    pages: const [],
   ),
 ];

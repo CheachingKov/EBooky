@@ -1,4 +1,3 @@
-import 'package:ebooky/model/book_page.dart';
 import 'book_genre.dart';
 
 class Book {
@@ -10,7 +9,6 @@ class Book {
   final String coverImg;
   final DateTime publishDate;
   final int pageCount;
-  final List<BookPage> _pages;
 
   Book({
     required this.bookId,
@@ -20,15 +18,8 @@ class Book {
     required this.description,
     required this.coverImg,
     required this.publishDate,
-    int? pageCount,
-    List<BookPage> pages = const [],
-  })  : _genres = List.unmodifiable(genres),
-        _pages = List.unmodifiable(pages),
-        pageCount = pageCount ?? pages.length;
+    this.pageCount = 0,
+  }) : _genres = List.unmodifiable(genres);
 
   List<BookGenre> get genres => _genres;
-  List<BookPage> get pages => _pages;
-
-  int get totalPages => _pages.length;
-  bool get hasContent => _pages.isNotEmpty;
 }
