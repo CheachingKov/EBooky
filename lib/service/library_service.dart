@@ -72,22 +72,6 @@ class LibraryService {
     item.status = status;
   }
 
-  bool toggleFavorite(String bookId) {
-    var item = _requireLibraryItem(bookId);
-    item.isFavorite = !item.isFavorite;
-    return item.isFavorite;
-  }
-
-  List<Book> getFavoriteBooks() {
-    List<Book> favorites = [];
-    for (var item in _libraryItems) {
-      if (item.isFavorite) {
-        favorites.add(item.book);
-      }
-    }
-    return List.unmodifiable(favorites);
-  }
-
   List<LibraryItem> filterByStatus(ReadingStatus status) {
     List<LibraryItem> filtered = [];
     for (var item in _libraryItems) {
