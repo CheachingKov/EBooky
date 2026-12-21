@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 
-import '../model/book.dart';
-import '../model/book_genre.dart';
+import '../../model/book.dart';
+import '../../model/book_genre.dart';
 
 class BookTile extends StatelessWidget {
   final Book book;
   final VoidCallback onTap;
 
-  const BookTile({
-    super.key,
-    required this.book,
-    required this.onTap,
-  });
+  const BookTile({super.key, required this.book, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -131,10 +127,7 @@ class _GenreBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: const TextStyle(
-          color: Color(0xFF686C78),
-          fontSize: 10,
-        ),
+        style: const TextStyle(color: Color(0xFF686C78), fontSize: 10),
       ),
     );
   }

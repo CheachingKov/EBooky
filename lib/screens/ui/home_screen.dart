@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../data/book_data.dart';
-import '../model/book.dart';
-import '../model/book_genre.dart';
-import '../service/book_service.dart';
-import '../service/reading_service.dart';
+import '../../data/book_data.dart';
+import '../../model/book.dart';
+import '../../model/book_genre.dart';
+import '../../service/book_service.dart';
+import '../../service/reading_list_service.dart';
+import '../../service/reading_service.dart';
 import '../widgets/book_tile.dart';
+import 'book_details_screen.dart';
+import 'library_screen.dart';
 
 void main() {
   runApp(const EbookyApp());
@@ -38,6 +41,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final BookService _bookService;
+  late final ReadingListService _readingListService;
   late final ReadingService _readingService;
   final TextEditingController _searchController = TextEditingController();
   final Set<BookGenre> _selectedGenres = {};
@@ -45,14 +49,17 @@ class _HomeScreenState extends State<HomeScreen> {
   final Set<String> _openedBookIds = {};
   int _selectedNav = 0;
   bool _searchMode = false;
+  bool _libraryMode = false;
 
   @override
   void initState() {
     super.initState();
     _bookService = BookService(books: sampleBooks);
+    _readingListService = ReadingListService(bookService: _bookService);
     _readingService = ReadingService(bookService: _bookService);
-    _readingService.recordBookOpened('b1');
-    _readingService.recordBookOpened('b3');
+    var defaultList = _readingListService.createReadingList('Up next');
+    _readingListService.addBookToList(defaultList.id, 'b1');
+    _readingListService.addBookToList(defaultList.id, 'b3');
     _openedBookIds.addAll(['b1', 'b3']);
   }
 
@@ -66,7 +73,11 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: _searchMode ? _buildSearchScreen() : _buildHomeScreen(),
+        child: _libraryMode
+            ? _buildLibraryScreen()
+            : _searchMode
+            ? _buildSearchScreen()
+            : _buildHomeScreen(),
       ),
       bottomNavigationBar: _buildBottomNav(),
     );
@@ -107,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   'Good morning, Ching',
                   style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
                 ),
-              ),              
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -125,13 +136,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 onPressed: () {},
                 style: TextButton.styleFrom(
                   minimumSize: Size.zero,
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 4,
+                    vertical: 6,
+                  ),
                   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
-                child: const Text(
-                  'History',
-                  style: TextStyle(fontSize: 12),
-                ),
+                child: const Text('History', style: TextStyle(fontSize: 12)),
               ),
             ],
           ),
@@ -201,10 +212,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 for (var book in pageBooks)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: BookTile(
-                      book: book,
-                      onTap: () => _openBook(book),
-                    ),
+                    child: BookTile(book: book, onTap: () => _openBook(book)),
                   ),
               ],
             ),
@@ -245,78 +253,82 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildContinueCard(Book book) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
-        boxShadow: const [BoxShadow(color: Color(0x10000000), blurRadius: 10)],
-      ),
-      child: Column(
-        children: [
-          Expanded(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset(
-                    book.coverImg,
-                    width: 74,
-                    height: 112,
-                    fit: BoxFit.cover,
+    return InkWell(
+      onTap: () => _openBook(book),
+      borderRadius: BorderRadius.circular(18),
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          boxShadow: const [
+            BoxShadow(color: Color(0x10000000), blurRadius: 10),
+          ],
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      book.coverImg,
+                      width: 74,
+                      height: 112,
+                      fit: BoxFit.cover,
+                    ),
                   ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 6),
-                      Text(
-                        book.title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        book.author,
-                        style: const TextStyle(fontSize: 12, color: Color(0xFF777C88)),
-                      ),
-                    ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: 6),
+                        Text(
+                          book.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          book.author,
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF777C88),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 6),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: const LinearProgressIndicator(
-              value: 0.3,
-              minHeight: 5,
-              backgroundColor: Color(0xFFE7E9EF),
-              valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF3153F4)),
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            height: 42,
-            child: ElevatedButton.icon(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF3153F4),
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                elevation: 0,
+                ],
               ),
-              icon: const Icon(Icons.play_arrow, size: 16),
-              label: const Text('Continue Reading'),
             ),
-          ),
-        ],
+            const SizedBox(height: 10),
+            SizedBox(
+              width: double.infinity,
+              height: 42,
+              child: ElevatedButton.icon(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFF3153F4),
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  elevation: 0,
+                ),
+                icon: const Icon(Icons.play_arrow, size: 16),
+                label: const Text('Continue Reading'),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -346,7 +358,11 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.search, size: 20, color: Color(0xFF777C88)),
+                    const Icon(
+                      Icons.search,
+                      size: 20,
+                      color: Color(0xFF777C88),
+                    ),
                     const SizedBox(width: 8),
                     Expanded(
                       child: TextField(
@@ -413,7 +429,8 @@ class _HomeScreenState extends State<HomeScreen> {
               : ListView.separated(
                   padding: const EdgeInsets.fromLTRB(18, 4, 18, 18),
                   itemCount: results.length,
-                  separatorBuilder: (context, index) => const SizedBox(height: 10),
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 10),
                   itemBuilder: (context, index) {
                     return _buildSearchResultTile(results[index]);
                   },
@@ -526,21 +543,35 @@ class _HomeScreenState extends State<HomeScreen> {
                     book.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                   const SizedBox(height: 3),
                   Text(
                     book.author,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF6D7280)),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Color(0xFF6D7280),
+                    ),
                   ),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 5,
                     runSpacing: 4,
                     children: [
-                      _SearchTag('★ 4.8', const Color(0xFFFFF1D7), const Color(0xFFCC7800)),
+                      _SearchTag(
+                        '★ 4.8',
+                        const Color(0xFFFFF1D7),
+                        const Color(0xFFCC7800),
+                      ),
                       for (var genre in book.genres.take(3))
-                        _SearchTag(_genreName(genre), const Color(0xFFF2F3F7), const Color(0xFF686C78)),
+                        _SearchTag(
+                          _genreName(genre),
+                          const Color(0xFFF2F3F7),
+                          const Color(0xFF686C78),
+                        ),
                     ],
                   ),
                 ],
@@ -562,11 +593,8 @@ class _HomeScreenState extends State<HomeScreen> {
       onTap: (index) {
         setState(() {
           _selectedNav = index;
-          if (index == 1) {
-            _searchMode = true;
-          } else {
-            _searchMode = false;
-          }
+          _searchMode = index == 1;
+          _libraryMode = index == 2;
         });
       },
       items: const [
@@ -608,7 +636,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     const Text(
                       'All Genres',
-                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w700,
+                      ),
                     ),
                     const SizedBox(height: 12),
                     Wrap(
@@ -628,7 +659,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               });
                             },
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
                               decoration: BoxDecoration(
                                 color: _selectedGenres.contains(genre)
                                     ? const Color(0xFF3153F4)
@@ -679,9 +713,11 @@ class _HomeScreenState extends State<HomeScreen> {
       if (query.isEmpty) {
         results.add(book);
       } else {
-        var titleMatches = _searchFields.contains('title') &&
+        var titleMatches =
+            _searchFields.contains('title') &&
             book.title.toLowerCase().contains(query);
-        var authorMatches = _searchFields.contains('author') &&
+        var authorMatches =
+            _searchFields.contains('author') &&
             book.author.toLowerCase().contains(query);
         if (titleMatches || authorMatches) {
           results.add(book);
@@ -740,8 +776,33 @@ class _HomeScreenState extends State<HomeScreen> {
   void _openBook(Book book) {
     setState(() {
       _openedBookIds.add(book.bookId);
-      _readingService.recordBookOpened(book.bookId);
     });
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => BookDetailsScreen(
+          book: book,
+          readingListService: _readingListService,
+          onListsChanged: () {
+            setState(() {});
+          },
+          onStartReading: () {
+            setState(() {
+              _readingService.recordBookOpened(book.bookId);
+            });
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLibraryScreen() {
+    return LibraryScreen(
+      bookService: _bookService,
+      readingListService: _readingListService,
+      readingService: _readingService,
+      onBookTap: _openBook,
+    );
   }
 
   String _genreName(BookGenre genre) {
@@ -773,10 +834,7 @@ class _SearchTag extends StatelessWidget {
         color: background,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Text(
-        label,
-        style: TextStyle(color: foreground, fontSize: 10),
-      ),
+      child: Text(label, style: TextStyle(color: foreground, fontSize: 10)),
     );
   }
 }
