@@ -13,6 +13,7 @@ class LibraryScreen extends StatefulWidget {
   final BookService bookService;
   final ReadingListService readingListService;
   final ReadingService readingService;
+  final int initialTab;
   final ValueChanged<Book> onBookTap;
 
   const LibraryScreen({
@@ -20,6 +21,7 @@ class LibraryScreen extends StatefulWidget {
     required this.bookService,
     required this.readingListService,
     required this.readingService,
+    this.initialTab = 0,
     required this.onBookTap,
   });
 
@@ -29,7 +31,13 @@ class LibraryScreen extends StatefulWidget {
 
 class _LibraryScreenState extends State<LibraryScreen> {
   final TextEditingController _searchController = TextEditingController();
-  int _selectedTab = 0;
+  late int _selectedTab;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedTab = widget.initialTab;
+  }
 
   @override
   void dispose() {

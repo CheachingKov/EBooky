@@ -38,10 +38,18 @@ class _CreateReadingListScreenState extends State<CreateReadingListScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    TextButton(
+                    OutlinedButton(
                       onPressed: () => Navigator.pop(context),
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: const Color.fromARGB(255, 117, 110, 211),
+                        side: const BorderSide(color: Color.fromARGB(255, 208, 203, 255)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(9),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 14,
+                          vertical: 7,
+                        ),
                         minimumSize: Size.zero,
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),

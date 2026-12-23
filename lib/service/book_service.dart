@@ -39,20 +39,42 @@ class BookService {
     return null;
   }
 
-  List<Book> searchBooks(String query) {
+  List<Book> searchBooks(
+    String query, {
+    bool byTitle = true,
+    bool byAuthor = true,
+    bool byGenre = true,
+    Set<BookGenre>? genres,
+  }) {
     var trimmedQuery = query.trim().toLowerCase();
-
-    if (trimmedQuery.isEmpty) {
-      return getAllBooks();
-    }
 
     List<Book> results = [];
     for (var book in _books) {
-      var titleMatches = book.title.toLowerCase().contains(trimmedQuery);
-      var authorMatches = book.author.toLowerCase().contains(trimmedQuery);
-      var genreMatches = book.genres.any(
-        (genre) => genre.name.toLowerCase().contains(trimmedQuery),
-      );
+      if (genres != null && genres.isNotEmpty) {
+        var matchesSelectedGenre = book.genres.any(
+          (genre) => genres.contains(genre),
+        );
+        if (!matchesSelectedGenre) {
+          continue;
+        }
+      }
+
+      if (trimmedQuery.isEmpty) {
+        results.add(book);
+        continue;
+      }
+
+      var titleMatches =
+          byTitle && book.title.toLowerCase().contains(trimmedQuery);
+      var authorMatches =
+          byAuthor && book.author.toLowerCase().contains(trimmedQuery);
+      var genreMatches =
+          byGenre &&
+          book.genres.any(
+            (genre) =>
+                genre.name.toLowerCase().contains(trimmedQuery) ||
+                _genreName(genre).toLowerCase().contains(trimmedQuery),
+          );
 
       if (titleMatches || authorMatches || genreMatches) {
         results.add(book);
@@ -60,6 +82,19 @@ class BookService {
     }
 
     return List.unmodifiable(results);
+  }
+
+  String _genreName(BookGenre genre) {
+    if (genre == BookGenre.darkFantasy) {
+      return 'Dark Fantasy';
+    }
+    if (genre == BookGenre.sliceOfLife) {
+      return 'Slice of Life';
+    }
+    if (genre == BookGenre.sciFi) {
+      return 'Sci-Fi';
+    }
+    return genre.name[0].toUpperCase() + genre.name.substring(1);
   }
 
   List<Book> getBooksByGenre(BookGenre genre) {

@@ -52,6 +52,16 @@ class _ReadingListDetailScreenState extends State<ReadingListDetailScreen> {
           widget.list.name,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
         ),
+        actions: [
+          IconButton(
+            onPressed: _deleteList,
+            tooltip: 'Delete list',
+            icon: const Icon(
+              Icons.delete_outline,
+              color: Color(0xFFB65364),
+            ),
+          ),
+        ],
       ),
       body: Column(
         children: [
@@ -191,6 +201,36 @@ class _ReadingListDetailScreenState extends State<ReadingListDetailScreen> {
     );
     if (mounted) {
       setState(() {});
+    }
+  }
+
+  Future<void> _deleteList() async {
+    var shouldDelete = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete list?'),
+        content: Text('Delete "${widget.list.name}"? This cannot be undone.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            style: TextButton.styleFrom(
+              foregroundColor: const Color(0xFFB65364),
+            ),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+
+    if (shouldDelete == true) {
+      widget.readingListService.deleteReadingList(widget.list.id);
+      if (mounted) {
+        Navigator.pop(context);
+      }
     }
   }
 }
