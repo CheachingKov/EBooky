@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../data/book_data.dart';
 import '../../model/book.dart';
-import '../../model/book_genre.dart';
 import '../../service/book_service.dart';
+import '../../service/home_service.dart';
 import '../../service/reading_list_service.dart';
 import '../../service/reading_service.dart';
+import '../widgets/app_header.dart';
 import '../widgets/book_tile.dart';
 import 'book_details_screen.dart';
 import 'library_screen.dart';
@@ -20,6 +21,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   late final BookService _bookService;
+  late final HomeService _homeService;
   late final ReadingListService _readingListService;
   late final ReadingService _readingService;
   int _selectedNav = 0;
@@ -33,6 +35,10 @@ class _HomeScreenState extends State<HomeScreen> {
     _bookService = BookService(books: sampleBooks);
     _readingListService = ReadingListService(bookService: _bookService);
     _readingService = ReadingService(bookService: _bookService);
+    _homeService = HomeService(
+      bookService: _bookService,
+      readingService: _readingService,
+    );
   }
 
   @override
@@ -42,10 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
         child: _libraryMode
             ? _buildLibraryScreen()
             : _searchMode
-            ? SearchScreen(
-                bookService: _bookService,
-                onBookTap: _openBook,
-              )
+            ? SearchScreen(bookService: _bookService, onBookTap: _openBook)
             : _buildHomeScreen(),
       ),
       bottomNavigationBar: _buildBottomNav(),
@@ -53,32 +56,16 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildHomeScreen() {
-    var recommended = _getRecommendedBooks();
-    var trending = _getTrendingBooks();
-    var openedBooks = _getOpenedBooks();
+    var recommended = _homeService.getRecommendedBooks();
+    var trending = _homeService.getTrendingBooks();
+    var openedBooks = _homeService.getOpenedBooks();
 
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Row(
-            children: [
-              Expanded(
-                child: Text(
-                  'eBooky',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
-                ),
-              ),
-              Icon(Icons.notifications_none),
-              SizedBox(width: 10),
-              CircleAvatar(
-                radius: 16,
-                backgroundColor: Color(0xFFE9ECF4),
-                child: Icon(Icons.person, size: 19, color: Color(0xFF7B8090)),
-              ),
-            ],
-          ),
+          const AppHeader(fontSize: 22),
           const SizedBox(height: 10),
           const Row(
             children: [
@@ -346,46 +333,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ],
     );
-  }
-
-  List<Book> _getOpenedBooks() {
-    return [
-      for (var record in _readingService.getReadingHistory()) record.book,
-    ];
-  }
-
-  List<Book> _getRecommendedBooks() {
-    var history = _readingService.getReadingHistory();
-    var openedIds = {for (var record in history) record.bookId};
-    var genreCounts = <BookGenre, int>{};
-    for (var record in history) {
-      for (var genre in record.book.genres) {
-        genreCounts[genre] = (genreCounts[genre] ?? 0) + 1;
-      }
-    }
-
-    var books = _bookService.getAllBooks().where((book) {
-      return !openedIds.contains(book.bookId);
-    }).toList();
-
-    books.sort((a, b) {
-      var aScore = 0;
-      var bScore = 0;
-      for (var genre in a.genres) {
-        aScore += genreCounts[genre] ?? 0;
-      }
-      for (var genre in b.genres) {
-        bScore += genreCounts[genre] ?? 0;
-      }
-      return bScore.compareTo(aScore);
-    });
-    return books;
-  }
-
-  List<Book> _getTrendingBooks() {
-    var books = _bookService.getAllBooks().toList();
-    books.sort((a, b) => b.publishDate.compareTo(a.publishDate));
-    return books;
   }
 
   void _openBook(Book book) {

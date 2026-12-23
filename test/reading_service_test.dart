@@ -57,5 +57,21 @@ void main() {
 
       expect(readingService.getReadingHistory(), isEmpty);
     });
+
+    test('formats activity dates as today, yesterday, or a date', () {
+      var now = DateTime.now();
+      var yesterday = now.subtract(const Duration(days: 1));
+      var olderDate = DateTime(2020, 1, 2);
+
+      expect(readingService.formatActivityTime(now), startsWith('Today at '));
+      expect(
+        readingService.formatActivityTime(yesterday),
+        startsWith('Yesterday at '),
+      );
+      expect(
+        readingService.formatActivityTime(olderDate),
+        '1/2/2020 at 12:00 AM',
+      );
+    });
   });
 }

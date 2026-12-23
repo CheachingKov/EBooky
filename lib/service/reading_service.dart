@@ -39,6 +39,25 @@ class ReadingService {
     _historyByBookId.clear();
   }
 
+  String formatActivityTime(DateTime time) {
+    var now = DateTime.now();
+    var today = DateTime(now.year, now.month, now.day);
+    var date = DateTime(time.year, time.month, time.day);
+    var difference = today.difference(date).inDays;
+    var hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
+    var minute = time.minute.toString().padLeft(2, '0');
+    var period = time.hour >= 12 ? 'PM' : 'AM';
+    var formattedTime = '$hour:$minute $period';
+
+    if (difference == 0) {
+      return 'Today at $formattedTime';
+    }
+    if (difference == 1) {
+      return 'Yesterday at $formattedTime';
+    }
+    return '${time.month}/${time.day}/${time.year} at $formattedTime';
+  }
+
   Book _requireBook(String bookId) {
     final book = bookService.getBookById(bookId);
     if (book == null) {
