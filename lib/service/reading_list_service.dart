@@ -10,8 +10,8 @@ class ReadingListService {
   ReadingListService({
     required BookService bookService,
     List<ReadingList>? initialLists,
-  })  : _bookService = bookService,
-        _readingLists = List.of(initialLists ?? []) {
+  }) : _bookService = bookService,
+       _readingLists = List.of(initialLists ?? []) {
     for (var list in _readingLists) {
       if (list.id.startsWith('rl-')) {
         var numPart = int.tryParse(list.id.substring(3));
@@ -160,9 +160,37 @@ class ReadingListService {
       }
     }
 
-    books.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
+    books.sort(
+      (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
+    );
 
     return List.unmodifiable(books);
+  }
+
+  List<Book> searchBooksInList(String listId, String query) {
+    var trimmedQuery = query.trim().toLowerCase();
+    var books = getListBooks(listId);
+    if (trimmedQuery.isEmpty) {
+      return books;
+    }
+
+    return List.unmodifiable(
+      books.where(
+        (book) =>
+            book.title.toLowerCase().contains(trimmedQuery) ||
+            book.author.toLowerCase().contains(trimmedQuery),
+      ),
+    );
+  }
+
+  void updateBookReadingLists(String bookId, Set<String> selectedListIds) {
+    for (var list in _readingLists) {
+      if (selectedListIds.contains(list.id)) {
+        addBookToList(list.id, bookId);
+      } else if (list.containsBook(bookId)) {
+        removeBookFromList(list.id, bookId);
+      }
+    }
   }
 
   List<ReadingList> getReadingListsForBook(String bookId) {

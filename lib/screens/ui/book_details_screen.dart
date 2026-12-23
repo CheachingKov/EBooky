@@ -32,7 +32,8 @@ class BookDetailsScreen extends StatelessWidget {
                   'Book Details',
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
-              ),            ),
+              ),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -217,10 +218,7 @@ class BookDetailsScreen extends StatelessWidget {
                 bookLists.isEmpty
                     ? 'Save this book to one or more lists.'
                     : 'Added to ${bookLists.length} ${bookLists.length == 1 ? 'list' : 'lists'}.',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: Color(0xFF777C88),
-                ),
+                style: const TextStyle(fontSize: 11, color: Color(0xFF777C88)),
               ),
               const SizedBox(height: 10),
               SizedBox(
@@ -296,9 +294,7 @@ class BookDetailsScreen extends StatelessWidget {
                             ? const Center(
                                 child: Text(
                                   'Create a list in My Library first.',
-                                  style: TextStyle(
-                                    color: Color(0xFF777C88),
-                                  ),
+                                  style: TextStyle(color: Color(0xFF777C88)),
                                 ),
                               )
                             : ListView(
@@ -352,13 +348,7 @@ class BookDetailsScreen extends StatelessWidget {
     );
 
     if (saved == true) {
-      for (var list in lists) {
-        if (selectedListIds.contains(list.id)) {
-          readingListService.addBookToList(list.id, book.bookId);
-        } else if (list.containsBook(book.bookId)) {
-          readingListService.removeBookFromList(list.id, book.bookId);
-        }
-      }
+      readingListService.updateBookReadingLists(book.bookId, selectedListIds);
       onListsChanged();
       refreshSection(() {});
     }

@@ -36,13 +36,10 @@ class _ReadingListDetailScreenState extends State<ReadingListDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var query = _searchController.text.trim().toLowerCase();
-    var books = widget.readingListService.getListBooks(widget.list.id).where((
-      book,
-    ) {
-      return book.title.toLowerCase().contains(query) ||
-          book.author.toLowerCase().contains(query);
-    }).toList();
+    var books = widget.readingListService.searchBooksInList(
+      widget.list.id,
+      _searchController.text,
+    );
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FD),
@@ -56,10 +53,7 @@ class _ReadingListDetailScreenState extends State<ReadingListDetailScreen> {
           IconButton(
             onPressed: _deleteList,
             tooltip: 'Delete list',
-            icon: const Icon(
-              Icons.delete_outline,
-              color: Color(0xFFB65364),
-            ),
+            icon: const Icon(Icons.delete_outline, color: Color(0xFFB65364)),
           ),
         ],
       ),

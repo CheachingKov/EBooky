@@ -31,7 +31,13 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var results = _getSearchResults();
+    var results = widget.bookService.searchBooks(
+      _searchController.text,
+      byTitle: _searchFields.contains('title'),
+      byAuthor: _searchFields.contains('author'),
+      byGenre: true,
+      genres: _selectedGenres,
+    );
 
     return Column(
       children: [
@@ -352,16 +358,6 @@ class _SearchScreenState extends State<SearchScreen> {
           },
         );
       },
-    );
-  }
-
-  List<Book> _getSearchResults() {
-    return widget.bookService.searchBooks(
-      _searchController.text,
-      byTitle: _searchFields.contains('title'),
-      byAuthor: _searchFields.contains('author'),
-      byGenre: true,
-      genres: _selectedGenres,
     );
   }
 

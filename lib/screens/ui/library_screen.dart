@@ -5,6 +5,7 @@ import '../../model/reading_list.dart';
 import '../../service/book_service.dart';
 import '../../service/reading_list_service.dart';
 import '../../service/reading_service.dart';
+import '../widgets/app_header.dart';
 import '../widgets/book_tile.dart';
 import 'create_reading_list_screen.dart';
 import 'reading_list_detail_screen.dart';
@@ -55,7 +56,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _buildHeader(),
+                const AppHeader(),
                 const SizedBox(height: 22),
                 const Text(
                   'My Library',
@@ -73,26 +74,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
               ],
             ),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildHeader() {
-    return const Row(
-      children: [
-        Expanded(
-          child: Text(
-            'eBooky',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-          ),
-        ),
-        Icon(Icons.notifications_none, size: 21),
-        SizedBox(width: 12),
-        CircleAvatar(
-          radius: 15,
-          backgroundColor: Color(0xFFE9ECF4),
-          child: Icon(Icons.person, size: 18, color: Color(0xFF7B8090)),
         ),
       ],
     );
@@ -392,7 +373,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                       ),
                       const SizedBox(width: 7),
                       Text(
-                        _formatActivityTime(record.lastReadAt),
+                        widget.readingService.formatActivityTime(
+                          record.lastReadAt,
+                        ),
                         style: const TextStyle(
                           color: Color(0xFF5144E8),
                           fontSize: 11,
@@ -411,25 +394,6 @@ class _LibraryScreenState extends State<LibraryScreen> {
             ),
       ],
     );
-  }
-
-  String _formatActivityTime(DateTime time) {
-    var now = DateTime.now();
-    var today = DateTime(now.year, now.month, now.day);
-    var date = DateTime(time.year, time.month, time.day);
-    var difference = today.difference(date).inDays;
-    var hour = time.hour % 12 == 0 ? 12 : time.hour % 12;
-    var minute = time.minute.toString().padLeft(2, '0');
-    var period = time.hour >= 12 ? 'PM' : 'AM';
-    var formattedTime = '$hour:$minute $period';
-
-    if (difference == 0) {
-      return 'Today at $formattedTime';
-    }
-    if (difference == 1) {
-      return 'Yesterday at $formattedTime';
-    }
-    return '${time.month}/${time.day}/${time.year} at $formattedTime';
   }
 
   Future<void> _createList() async {

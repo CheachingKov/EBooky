@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../service/reading_list_service.dart';
+import '../widgets/app_header.dart';
 
 class CreateReadingListScreen extends StatefulWidget {
   final ReadingListService readingListService;
@@ -31,7 +32,10 @@ class _CreateReadingListScreenState extends State<CreateReadingListScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            _buildHeader(),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(18, 10, 18, 6),
+              child: AppHeader(),
+            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(18, 10, 18, 20),
@@ -41,8 +45,15 @@ class _CreateReadingListScreenState extends State<CreateReadingListScreen> {
                     OutlinedButton(
                       onPressed: () => Navigator.pop(context),
                       style: OutlinedButton.styleFrom(
-                        foregroundColor: const Color.fromARGB(255, 117, 110, 211),
-                        side: const BorderSide(color: Color.fromARGB(255, 208, 203, 255)),
+                        foregroundColor: const Color.fromARGB(
+                          255,
+                          117,
+                          110,
+                          211,
+                        ),
+                        side: const BorderSide(
+                          color: Color.fromARGB(255, 208, 203, 255),
+                        ),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9),
                         ),
@@ -162,29 +173,6 @@ class _CreateReadingListScreenState extends State<CreateReadingListScreen> {
             ),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildHeader() {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(18, 10, 18, 6),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              'eBooky',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-            ),
-          ),
-          Icon(Icons.notifications_none, size: 21),
-          SizedBox(width: 12),
-          CircleAvatar(
-            radius: 15,
-            backgroundColor: Color(0xFFE9ECF4),
-            child: Icon(Icons.person, size: 18, color: Color(0xFF7B8090)),
-          ),
-        ],
       ),
     );
   }
