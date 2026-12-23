@@ -1,9 +1,3 @@
-enum ReadingListSortOrder {
-  alphabetical,
-  newest,
-  oldest,
-}
-
 class ReadingList {
   final String id;
   String name;

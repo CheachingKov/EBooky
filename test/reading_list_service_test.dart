@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:ebooky/data/book_data.dart';
-import 'package:ebooky/model/reading_list.dart';
 import 'package:ebooky/service/book_service.dart';
 import 'package:ebooky/service/reading_list_service.dart';
 
@@ -305,40 +304,6 @@ void main() {
         expect(books[1].title, equals('The Mayor of Casterbridge')); // b1
         expect(books[2].title, equals('The Mill on the Floss'));     // b3
         expect(books[3].title, equals('The Return of the Native'));  // b2
-      });
-
-      test('sorts by newest added first (reverse insertion order)', () {
-        final list = readingListService.createReadingList('Chronological List');
-
-        readingListService.addBookToList(list.id, 'b1');
-        readingListService.addBookToList(list.id, 'b2');
-        readingListService.addBookToList(list.id, 'b3');
-
-        final books = readingListService.getListBooks(
-          list.id,
-          ReadingListSortOrder.newest,
-        );
-
-        expect(books[0].bookId, equals('b3')); // Newest added
-        expect(books[1].bookId, equals('b2'));
-        expect(books[2].bookId, equals('b1')); // Oldest added
-      });
-
-      test('sorts by oldest added first (natural insertion order)', () {
-        final list = readingListService.createReadingList('Chronological List');
-
-        readingListService.addBookToList(list.id, 'b1');
-        readingListService.addBookToList(list.id, 'b2');
-        readingListService.addBookToList(list.id, 'b3');
-
-        final books = readingListService.getListBooks(
-          list.id,
-          ReadingListSortOrder.oldest,
-        );
-
-        expect(books[0].bookId, equals('b1')); // Oldest added
-        expect(books[1].bookId, equals('b2'));
-        expect(books[2].bookId, equals('b3')); // Newest added
       });
 
       test('returns an unmodifiable list', () {

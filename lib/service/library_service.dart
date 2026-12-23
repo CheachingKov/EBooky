@@ -1,6 +1,5 @@
 import '../model/book.dart';
 import '../model/library_item.dart';
-import '../model/reading_status.dart';
 import 'book_service.dart';
 
 class LibraryService {
@@ -32,7 +31,7 @@ class LibraryService {
     return false;
   }
 
-  LibraryItem addBook(String bookId, [ReadingStatus? status]) {
+  LibraryItem addBook(String bookId) {
     var existingItem = _findLibraryItem(bookId);
     if (existingItem != null) {
       return existingItem;
@@ -43,10 +42,7 @@ class LibraryService {
       throw ArgumentError.value(bookId, 'bookId', 'Book does not exist');
     }
 
-    var item = LibraryItem(
-      book: book,
-      status: status ?? ReadingStatus.unread,
-    );
+    var item = LibraryItem(book: book);
     _libraryItems.add(item);
     return item;
   }
@@ -65,39 +61,6 @@ class LibraryService {
 
   bool removeFromLibrary(String bookId) {
     return removeBook(bookId);
-  }
-
-  void updateReadingStatus(String bookId, ReadingStatus status) {
-    var item = _requireLibraryItem(bookId);
-    item.status = status;
-  }
-
-  List<LibraryItem> filterByStatus(ReadingStatus status) {
-    List<LibraryItem> filtered = [];
-    for (var item in _libraryItems) {
-      if (item.status == status) {
-        filtered.add(item);
-      }
-    }
-    return List.unmodifiable(filtered);
-  }
-
-  List<Book> getBooksByStatus(ReadingStatus status) {
-    List<Book> books = [];
-    for (var item in _libraryItems) {
-      if (item.status == status) {
-        books.add(item.book);
-      }
-    }
-    return List.unmodifiable(books);
-  }
-
-  LibraryItem _requireLibraryItem(String bookId) {
-    var item = _findLibraryItem(bookId);
-    if (item == null) {
-      throw StateError('Book "$bookId" is not in the library');
-    }
-    return item;
   }
 
   LibraryItem? _findLibraryItem(String bookId) {

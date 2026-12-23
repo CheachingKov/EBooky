@@ -50,8 +50,6 @@ class _CreateReadingListScreenState extends State<CreateReadingListScreen> {
                           horizontal: 14,
                           vertical: 7,
                         ),
-                        minimumSize: Size.zero,
-                        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
                       child: const Text('Cancel'),
                     ),

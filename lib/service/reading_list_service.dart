@@ -149,10 +149,7 @@ class ReadingListService {
     return list.removeBook(bookId);
   }
 
-  List<Book> getListBooks(
-    String listId, [
-    ReadingListSortOrder sortOrder = ReadingListSortOrder.alphabetical,
-  ]) {
+  List<Book> getListBooks(String listId) {
     var list = _requireReadingList(listId);
 
     List<Book> books = [];
@@ -163,11 +160,7 @@ class ReadingListService {
       }
     }
 
-    if (sortOrder == ReadingListSortOrder.alphabetical) {
-      books.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
-    } else if (sortOrder == ReadingListSortOrder.newest) {
-      books = books.reversed.toList();
-    }
+    books.sort((a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()));
 
     return List.unmodifiable(books);
   }
