@@ -1,4 +1,8 @@
+import 'dart:math';
+
 import 'book_genre.dart';
+
+final Random _random = Random();
 
 class Book {
   final String bookId;
@@ -9,6 +13,7 @@ class Book {
   final String coverImg;
   final DateTime publishDate;
   final int pageCount;
+  final double rating;
 
   Book({
     required this.bookId,
@@ -19,7 +24,9 @@ class Book {
     required this.coverImg,
     required this.publishDate,
     this.pageCount = 0,
-  }) : _genres = List.unmodifiable(genres);
+    double? rating,
+  }) : _genres = List.unmodifiable(genres),
+       rating = rating ?? (3.5 + _random.nextInt(16) / 10);
 
   List<BookGenre> get genres => _genres;
 }

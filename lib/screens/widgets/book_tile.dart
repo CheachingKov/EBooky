@@ -63,7 +63,7 @@ class BookTile extends StatelessWidget {
                     spacing: 5,
                     runSpacing: 4,
                     children: [
-                      _RatingBadge(),
+                      _RatingBadge(rating: book.rating),
                       for (var genre in book.genres.take(2))
                         _GenreBadge(label: _genreName(genre)),
                     ],
@@ -92,6 +92,10 @@ class BookTile extends StatelessWidget {
 }
 
 class _RatingBadge extends StatelessWidget {
+  final double rating;
+
+  const _RatingBadge({required this.rating});
+
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -100,9 +104,9 @@ class _RatingBadge extends StatelessWidget {
         color: const Color(0xFFFFF1D7),
         borderRadius: BorderRadius.circular(10),
       ),
-      child: const Text(
-        '★ 4.8',
-        style: TextStyle(
+      child: Text(
+        '★ ${rating.toStringAsFixed(1)}',
+        style: const TextStyle(
           color: Color(0xFFCC7800),
           fontSize: 10,
           fontWeight: FontWeight.w700,

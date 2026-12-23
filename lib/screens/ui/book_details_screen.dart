@@ -25,30 +25,14 @@ class BookDetailsScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            SizedBox(
+            const SizedBox(
               height: 48,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  const Text(
-                    'Book Details',
-                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-                  ),
-                  Positioned(
-                    right: 16,
-                    child: CircleAvatar(
-                      radius: 15,
-                      backgroundColor: const Color(0xFFE9ECF4),
-                      child: const Icon(
-                        Icons.person,
-                        size: 18,
-                        color: Color(0xFF7B8090),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+              child: Center(
+                child: Text(
+                  'Book Details',
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                ),
+              ),            ),
             Expanded(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
