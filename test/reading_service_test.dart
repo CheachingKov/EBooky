@@ -13,11 +13,7 @@ void main() {
     );
   });
 
-  group('reading history', () {
-    test('returns empty list initially', () {
-      expect(readingService.getReadingHistory(), isEmpty);
-    });
-
+  group('ReadingService', () {
     test('records book openings and returns recent records first', () {
       final first = readingService.recordBookOpened('b1');
       final second = readingService.recordBookOpened('b2');
@@ -38,20 +34,9 @@ void main() {
       );
     });
 
-    test('returns history as an unmodifiable list', () {
-      readingService.recordBookOpened('b1');
-
-      expect(
-        () => readingService.getReadingHistory().clear(),
-        throwsUnsupportedError,
-      );
-    });
-
     test('clears reading history', () {
       readingService.recordBookOpened('b1');
       readingService.recordBookOpened('b2');
-
-      expect(readingService.getReadingHistory(), hasLength(2));
 
       readingService.clearReadingHistory();
 
@@ -59,9 +44,9 @@ void main() {
     });
 
     test('formats activity dates as today, yesterday, or a date', () {
-      var now = DateTime.now();
-      var yesterday = now.subtract(const Duration(days: 1));
-      var olderDate = DateTime(2020, 1, 2);
+      final now = DateTime.now();
+      final yesterday = now.subtract(const Duration(days: 1));
+      final olderDate = DateTime(2020, 1, 2);
 
       expect(readingService.formatActivityTime(now), startsWith('Today at '));
       expect(

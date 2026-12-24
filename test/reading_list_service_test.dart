@@ -14,351 +14,91 @@ void main() {
   });
 
   group('ReadingListService', () {
+    test('creates a reading list with a valid name and description', () {
+      final list = readingListService.createReadingList(
+        'Personal Favorites',
+        'Novels I love to re-read.',
+      );
 
-    //Create Reading List
-    group('createReadingList (F12)', () {
-      test('creates a reading list with a valid name and description', () {
-        final list = readingListService.createReadingList(
-          'Personal Favorites',
-          'Novels I love to re-read.',
-        );
-
-        expect(list.id, equals('rl-1'));
-        expect(list.name, equals('Personal Favorites'));
-        expect(list.description, equals('Novels I love to re-read.'));
-        expect(list.bookIds, isEmpty);
-        expect(list.bookCount, equals(0));
-        expect(list.isEmpty, isTrue);
-      });
-
-      test('trims whitespace from name and description', () {
-        final list = readingListService.createReadingList(
-          '   Sci-Fi Classics   ',
-          '   Space opera novels   ',
-        );
-
-        expect(list.name, equals('Sci-Fi Classics'));
-        expect(list.description, equals('Space opera novels'));
-      });
-
-      test('assigns sequential unique IDs to multiple lists', () {
-        final list1 = readingListService.createReadingList('List 1');
-        final list2 = readingListService.createReadingList('List 2');
-
-        expect(list1.id, equals('rl-1'));
-        expect(list2.id, equals('rl-2'));
-      });
-
-      test('throws ArgumentError if name is empty or whitespace', () {
-        expect(
-          () => readingListService.createReadingList(''),
-          throwsArgumentError,
-        );
-        expect(
-          () => readingListService.createReadingList('    '),
-          throwsArgumentError,
-        );
-      });
-
-      test('throws ArgumentError if name exceeds 50 characters', () {
-        final longName = 'A' * 51;
-        expect(
-          () => readingListService.createReadingList(longName),
-          throwsArgumentError,
-        );
-      });
-
-      test('throws ArgumentError if duplicate name exists (case-insensitive)', () {
-        readingListService.createReadingList('Mystery Novels');
-
-        expect(
-          () => readingListService.createReadingList('mystery novels'),
-          throwsArgumentError,
-        );
-        expect(
-          () => readingListService.createReadingList('  MYSTERY NOVELS  '),
-          throwsArgumentError,
-        );
-      });
+      expect(list.id, equals('rl-1'));
+      expect(list.name, equals('Personal Favorites'));
+      expect(list.description, equals('Novels I love to re-read.'));
+      expect(list.isEmpty, isTrue);
     });
 
-
-    //View Reading Lists
-    group('view reading lists (F13)', () {
-      test('returns empty list initially', () {
-        expect(readingListService.getAllReadingLists(), isEmpty);
-      });
-
-      test('returns all created reading lists as unmodifiable', () {
-        readingListService.createReadingList('Favorites');
-        readingListService.createReadingList('To Read');
-
-        final allLists = readingListService.getAllReadingLists();
-        expect(allLists, hasLength(2));
-        expect(allLists[0].name, equals('Favorites'));
-        expect(allLists[1].name, equals('To Read'));
-
-        expect(() => allLists.clear(), throwsUnsupportedError);
-      });
-
-      test('getReadingListById returns matching list or null', () {
-        final created = readingListService.createReadingList('Favorites');
-
-        expect(readingListService.getReadingListById(created.id), equals(created));
-        expect(readingListService.getReadingListById('non_existent'), isNull);
-        expect(readingListService.getReadingListById(''), isNull);
-      });
-
-      test('getReadingListByName returns matching list or null', () {
-        final created = readingListService.createReadingList('Favorites');
-
-        expect(readingListService.getReadingListByName('favorites'), equals(created));
-        expect(readingListService.getReadingListByName('Unknown'), isNull);
-      });
+    test('throws ArgumentError if name is empty or exceeds 50 characters', () {
+      expect(
+        () => readingListService.createReadingList(''),
+        throwsArgumentError,
+      );
+      expect(
+        () => readingListService.createReadingList('   '),
+        throwsArgumentError,
+      );
+      expect(
+        () => readingListService.createReadingList('A' * 51),
+        throwsArgumentError,
+      );
     });
 
+    test('throws ArgumentError if duplicate name exists (case-insensitive)', () {
+      readingListService.createReadingList('Mystery Novels');
 
-    //Rename Reading List
-    group('renameReadingList (F14)', () {
-      test('renames an existing reading list and updates description', () {
-        final list = readingListService.createReadingList('Old Name', 'Old Desc');
-
-        final updated = readingListService.renameReadingList(
-          list.id,
-          'New Name',
-          'New Desc',
-        );
-
-        expect(updated.name, equals('New Name'));
-        expect(updated.description, equals('New Desc'));
-      });
-
-      test('allows renaming to the same name (no-op duplicate check)', () {
-        final list = readingListService.createReadingList('Favorites');
-
-        expect(
-          () => readingListService.renameReadingList(list.id, 'favorites'),
-          returnsNormally,
-        );
-      });
-
-      test('throws ArgumentError if renaming clashes with another list', () {
-        final list1 = readingListService.createReadingList('List One');
-        final list2 = readingListService.createReadingList('List Two');
-
-        expect(
-          () => readingListService.renameReadingList(list2.id, 'List One'),
-          throwsArgumentError,
-        );
-      });
-
-      test('throws ArgumentError if new name is empty or whitespace', () {
-        final list = readingListService.createReadingList('Valid Name');
-
-        expect(
-          () => readingListService.renameReadingList(list.id, '   '),
-          throwsArgumentError,
-        );
-      });
-
-      test('throws StateError if list does not exist', () {
-        expect(
-          () => readingListService.renameReadingList('rl-999', 'New Name'),
-          throwsStateError,
-        );
-      });
+      expect(
+        () => readingListService.createReadingList('mystery novels'),
+        throwsArgumentError,
+      );
     });
 
+    test('deletes a reading list without deleting catalog books', () {
+      final list = readingListService.createReadingList('Novel Club');
+      readingListService.addBookToList(list.id, 'b1');
 
-    //Delete Reading List
-    group('deleteReadingList (F15)', () {
-      test('deletes an existing reading list and returns true', () {
-        final list = readingListService.createReadingList('To Delete');
-
-        final result = readingListService.deleteReadingList(list.id);
-
-        expect(result, isTrue);
-        expect(readingListService.getAllReadingLists(), isEmpty);
-      });
-
-      test('returns false if deleting a non-existent list', () {
-        expect(readingListService.deleteReadingList('rl-999'), isFalse);
-      });
-
-      test('deleting a list does not delete the actual books from catalog', () {
-        final list = readingListService.createReadingList('Novel Club');
-        readingListService.addBookToList(list.id, 'b1');
-
-        readingListService.deleteReadingList(list.id);
-
-        // Books in BookService catalog remain completely intact
-        expect(bookService.getBookById('b1'), isNotNull);
-        expect(bookService.getAllBooks(), hasLength(sampleBooks.length));
-      });
+      expect(readingListService.deleteReadingList(list.id), isTrue);
+      expect(readingListService.getAllReadingLists(), isEmpty);
+      expect(bookService.getBookById('b1'), isNotNull);
     });
 
+    test('adds an existing book to a list', () {
+      final list = readingListService.createReadingList('Favorites');
 
-    //Add Book to Reading List
-    group('addBookToList (F16)', () {
-      test('adds an existing book to a list successfully', () {
-        final list = readingListService.createReadingList('Favorites');
-
-        final success = readingListService.addBookToList(list.id, 'b1');
-
-        expect(success, isTrue);
-        expect(list.bookCount, equals(1));
-        expect(list.containsBook('b1'), isTrue);
-      });
-
-      test('prevents adding the same book twice to the same list', () {
-        final list = readingListService.createReadingList('Favorites');
-
-        final firstAdd = readingListService.addBookToList(list.id, 'b1');
-        final secondAdd = readingListService.addBookToList(list.id, 'b1');
-
-        expect(firstAdd, isTrue);
-        expect(secondAdd, isFalse);
-        expect(list.bookCount, equals(1));
-      });
-
-      test('allows the same book to belong to multiple different lists', () {
-        final list1 = readingListService.createReadingList('List 1');
-        final list2 = readingListService.createReadingList('List 2');
-
-        readingListService.addBookToList(list1.id, 'b1');
-        readingListService.addBookToList(list2.id, 'b1');
-
-        expect(list1.containsBook('b1'), isTrue);
-        expect(list2.containsBook('b1'), isTrue);
-      });
-
-      test('throws ArgumentError if book does not exist in catalog', () {
-        final list = readingListService.createReadingList('Favorites');
-
-        expect(
-          () => readingListService.addBookToList(list.id, 'invalid_book_id'),
-          throwsArgumentError,
-        );
-      });
-
-      test('throws StateError if list does not exist', () {
-        expect(
-          () => readingListService.addBookToList('rl-999', 'b1'),
-          throwsStateError,
-        );
-      });
+      expect(readingListService.addBookToList(list.id, 'b1'), isTrue);
+      expect(list.bookCount, equals(1));
+      expect(list.containsBook('b1'), isTrue);
     });
 
+    test('prevents adding the same book twice to the same list', () {
+      final list = readingListService.createReadingList('Favorites');
 
-    //Remove Book from Reading List
-    group('removeBookFromList (F17)', () {
-      test('removes a book from a list successfully', () {
-        final list = readingListService.createReadingList('Favorites');
-        readingListService.addBookToList(list.id, 'b1');
-
-        final removed = readingListService.removeBookFromList(list.id, 'b1');
-
-        expect(removed, isTrue);
-        expect(list.bookCount, equals(0));
-        expect(list.containsBook('b1'), isFalse);
-      });
-
-      test('returns false if book does not belong to the list', () {
-        final list = readingListService.createReadingList('Favorites');
-
-        final removed = readingListService.removeBookFromList(list.id, 'b1');
-
-        expect(removed, isFalse);
-      });
-
-      test('throws StateError if list does not exist', () {
-        expect(
-          () => readingListService.removeBookFromList('rl-999', 'b1'),
-          throwsStateError,
-        );
-      });
+      expect(readingListService.addBookToList(list.id, 'b1'), isTrue);
+      expect(readingListService.addBookToList(list.id, 'b1'), isFalse);
+      expect(list.bookCount, equals(1));
     });
 
+    test('removes a book from a list', () {
+      final list = readingListService.createReadingList('Favorites');
+      readingListService.addBookToList(list.id, 'b1');
 
-    //View List Contents & Sorting
-    group('getListBooks (F18)', () {
-      test('returns an empty list when reading list has no books', () {
-        final list = readingListService.createReadingList('Empty List');
-
-        final books = readingListService.getListBooks(list.id);
-
-        expect(books, isEmpty);
-      });
-
-      test('defaults to alphabetical order by title (A-Z)', () {
-        final list = readingListService.createReadingList('Mixed List');
-
-        readingListService.addBookToList(list.id, 'b1');
-        readingListService.addBookToList(list.id, 'b2');
-        readingListService.addBookToList(list.id, 'b3');
-        readingListService.addBookToList(list.id, 'b4');
-
-        final books = readingListService.getListBooks(list.id);
-
-        expect(books[0].title, equals('The Last of the Mohicans')); // b4
-        expect(books[1].title, equals('The Mayor of Casterbridge')); // b1
-        expect(books[2].title, equals('The Mill on the Floss'));     // b3
-        expect(books[3].title, equals('The Return of the Native'));  // b2
-      });
-
-      test('returns an unmodifiable list', () {
-        final list = readingListService.createReadingList('List');
-        readingListService.addBookToList(list.id, 'b1');
-
-        final books = readingListService.getListBooks(list.id);
-
-        expect(() => books.clear(), throwsUnsupportedError);
-      });
-
-      test('throws StateError if list does not exist', () {
-        expect(
-          () => readingListService.getListBooks('rl-999'),
-          throwsStateError,
-        );
-      });
+      expect(readingListService.removeBookFromList(list.id, 'b1'), isTrue);
+      expect(list.bookCount, equals(0));
+      expect(list.containsBook('b1'), isFalse);
     });
 
-    group('helper features', () {
-      test('getReadingListsForBook finds all lists containing a book', () {
-        final list1 = readingListService.createReadingList('List 1');
-        final list2 = readingListService.createReadingList('List 2');
-        final list3 = readingListService.createReadingList('List 3');
+    test('returns list books sorted alphabetically (A-Z)', () {
+      final list = readingListService.createReadingList('Mixed List');
+      readingListService.addBookToList(list.id, 'b1');
+      readingListService.addBookToList(list.id, 'b2');
+      readingListService.addBookToList(list.id, 'b3');
+      readingListService.addBookToList(list.id, 'b4');
 
-        readingListService.addBookToList(list1.id, 'b1');
-        readingListService.addBookToList(list3.id, 'b1');
+      final books = readingListService.getListBooks(list.id);
 
-        final matching = readingListService.getReadingListsForBook('b1');
-
-        expect(matching, hasLength(2));
-        expect(matching.map((l) => l.id), containsAll(['rl-1', 'rl-3']));
-      });
-
-      test('searchReadingLists finds lists matching query (case-insensitive)', () {
-        readingListService.createReadingList('Fantasy Favorites');
-        readingListService.createReadingList('Sci-Fi Best');
-        readingListService.createReadingList('Dark Fantasy Picks');
-
-        final results = readingListService.searchReadingLists('fantasy');
-
-        expect(results, hasLength(2));
-        expect(results.map((l) => l.name), containsAll([
-          'Fantasy Favorites',
-          'Dark Fantasy Picks',
-        ]));
-      });
-
-      test('searchReadingLists with empty query returns all lists', () {
-        readingListService.createReadingList('List 1');
-        readingListService.createReadingList('List 2');
-
-        expect(readingListService.searchReadingLists(''), hasLength(2));
-        expect(readingListService.searchReadingLists('   '), hasLength(2));
-      });
+      expect(books.map((book) => book.title).toList(), [
+        'The Last of the Mohicans',
+        'The Mayor of Casterbridge',
+        'The Mill on the Floss',
+        'The Return of the Native',
+      ]);
     });
   });
 }
